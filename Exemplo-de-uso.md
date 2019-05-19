@@ -1,5 +1,5 @@
 ```javascript
-const { PanamahModels, PanamahStream, PanamahAdmin } = require('panamah-sdk-javascript');
+const { PanamahModels, PanamahStream, PanamahAdmin } = require('./');
 const { PanamahProduto, PanamahAssinante } = PanamahModels;
 
 (async () => {
@@ -68,8 +68,14 @@ const { PanamahProduto, PanamahAssinante } = PanamahModels;
       ]
    });
 
-   //salvando um produto
-   PanamahStream.save(produto);
+   try {
+      //salvando um produto
+      PanamahStream.save(produto);
+   } catch (e) {
+      if(e.name === 'PanamahValidationError') {
+         console.error(e); //um erro de validação seria tratado aqui
+      }
+   }
 
    //deletando um produto
    PanamahStream.delete(produto);
