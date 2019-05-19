@@ -1,2 +1,2 @@
-* [Visão geral](https://github.com/casamagalhaes/panamah-sdk-delphi/wiki/Vis%C3%A3o-geral)
-* [Exemplo de uso](https://github.com/casamagalhaes/panamah-sdk-delphi/wiki/Exemplo-de-uso)
+* [Visão geral](https://github.com/casamagalhaes/panamah-sdk-javascript/wiki/Vis%C3%A3o-geral)
+* [Exemplo de uso](https://github.com/casamagalhaes/panamah-sdk-javascript/wiki/Exemplo-de-uso)
