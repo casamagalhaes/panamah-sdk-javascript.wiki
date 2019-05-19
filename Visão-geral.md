@@ -21,14 +21,16 @@ Todos os parceiros recebem um par de tokens de autenticação chamados `Authoriz
 
 
 ## Execução contínua do PanamahStream
-O fluxo de envio dos dados pelo `PanamahStream` se dá de forma contínua após a sua inicialização pelo método `Init` que recebe os tokens de autenticação e o id do assinante. Esse fluxo é executado de forma assíncrona através de intervalos agendados continuamente. Operações de salvamento ou deleção são escritas no disco em lotes que tem limite de tempo (5 minutos) e tamanho (5 KB). Quando atingido qualquer limite, uma requisição contendo as operações é disparada para o servidor. Devido a natureza assíncrona do fluxo de envios, é essencial que o método `flush` seja chamado no fim da execução da aplicação, evitando que dados que foram salvos no lote corrente e ainda não atingiram um limite, sejam enviados apenas na próxima execução da aplicação.
+O fluxo de envio dos dados pelo `PanamahStream` se dá de forma contínua após a sua inicialização pelo método `init` que recebe os tokens de autenticação e o id do assinante. Esse fluxo é executado de forma assíncrona através de intervalos agendados continuamente. Operações de salvamento ou deleção são escritas no disco em lotes que tem limite de tempo (5 minutos) e tamanho (5 KB). Quando atingido qualquer limite, uma requisição contendo as operações é disparada para o servidor. Devido a natureza assíncrona do fluxo de envios, é essencial que o método `flush` seja chamado no fim da execução da aplicação, evitando que dados que foram salvos no lote corrente e ainda não atingiram um limite, sejam enviados apenas na próxima execução da aplicação.
 
 >**Importante:** os lotes são armazenados dentro do diretório `.panamah`. Este diretório é criado automaticamente, bem como a sua estrutura, não sendo recomendável a remoção ou alteração de seu conteúdo, sob o risco de perda de dados.
 
 ## Hooks e eventos
-* `OnBeforeSave`: Executado antes da validação que precede o salvamento do modelo. Pode ser usado para complementar o modelo com dados novos caso a chamada do save aconteça em um loop simples de leitura, ou depois de salvar uma lista de documentos fiscais. Também é possível cancelar a operação de forma segura.
-* `OnBeforeDelete`:  Executado antes da validação que precede a deleção do modelo.  Também é possível cancelar a operação de forma segura.
-* `OnError`: Executado quando qualquer exceção acontece no processamento assíncrono do `PanamahStream`.
+O `PanamahStream` extende o `EventEmitter` para emitir os seguintes eventos:
+
+* `before_save`: Executado antes da validação que precede o salvamento do modelo. Pode ser usado para complementar o modelo com dados novos caso a chamada do save aconteça em um loop simples de leitura, ou depois de salvar uma lista de documentos fiscais. Também é possível cancelar a operação de forma segura.
+* `before_delete`:  Executado antes da validação que precede a deleção do modelo.  Também é possível cancelar a operação de forma segura.
+* `error`: Executado quando qualquer exceção acontece no processamento assíncrono do `PanamahStream`.
 
 
 ## Tratando recursos pendentes
