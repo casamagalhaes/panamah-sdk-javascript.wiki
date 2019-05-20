@@ -1,5 +1,5 @@
 ```javascript
-const { PanamahModels, PanamahStream, PanamahAdmin } = require('./');
+const { PanamahModels, PanamahStream, PanamahAdmin } = require('panamah-sdk-javascript');
 const { PanamahProduto, PanamahAssinante } = PanamahModels;
 
 (async () => {
